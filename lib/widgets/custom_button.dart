@@ -64,3 +64,54 @@ class CustomButton extends StatelessWidget {
     );
   }
 }
+
+class ActionButton extends StatefulWidget {
+  final String label;
+  final Color color;
+  final bool isOutlined;
+
+  // 1. Default unnamed constructor
+  const ActionButton({
+    super.key,
+    required this.label,
+    this.color = Colors.blue,
+    this.isOutlined = false,
+  });
+
+  // 2. Named constructor for a danger/delete variant
+  const ActionButton.danger({super.key})
+    : color = Colors.red,
+      label = 'Delete',
+      isOutlined = false;
+
+  // 3. Named constructor for a secondary outlined variant
+  const ActionButton.secondary({
+    super.key,
+    required this.label,
+  }) : color = Colors.grey,
+       isOutlined = true;
+
+  @override
+  State<ActionButton> createState() => _ActionButtonState();
+}
+
+class _ActionButtonState extends State<ActionButton> {
+  int _tapCount = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    // Access constructor values using `widget.`
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: widget.isOutlined
+            ? Colors.transparent
+            : widget.color,
+        side: widget.isOutlined
+            ? BorderSide(color: widget.color)
+            : null,
+      ),
+      onPressed: () => setState(() => _tapCount++),
+      child: Text('${widget.label} ($_tapCount)'),
+    );
+  }
+}

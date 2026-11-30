@@ -1,15 +1,14 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:masarefe_app/screens/home_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:masarefe_app/cubits/register_screen_cubit/register_cubit.dart';
+import 'package:masarefe_app/enums/text_field_type_enum.dart';
 import 'package:masarefe_app/screens/login_screen.dart';
 import 'package:masarefe_app/widgets/custom_button.dart';
 import 'package:masarefe_app/widgets/custom_picture_container.dart';
 import 'package:masarefe_app/widgets/custom_policy_text.dart';
 import 'package:masarefe_app/widgets/custom_text.dart';
 import 'package:masarefe_app/widgets/custom_text_form_field.dart';
-import 'package:masarefe_app/widgets/register_user.dart';
-import 'package:masarefe_app/widgets/show_snack_bar.dart';
 
 class RegisterScreenBody extends StatefulWidget {
   const RegisterScreenBody({super.key});
@@ -22,8 +21,6 @@ class RegisterScreenBody extends StatefulWidget {
 class _RegisterScreenBodyState
     extends State<RegisterScreenBody> {
   GlobalKey<FormState> formKey = GlobalKey();
-  String? fullName, email, password;
-  bool isLoading = false;
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -61,23 +58,29 @@ class _RegisterScreenBodyState
               ),
               SizedBox(height: 2),
               CustomTextFormField(
-                onChanged: (data) {
-                  fullName = data;
-                },
+                textFieldType: TextFieldTypeEnum.fullName,
+                controller: context
+                    .read<RegisterCubit>()
+                    .fullNameController,
+                // onChanged: (data) {
+                //   fullName = data;
+                // },
                 hint: 'ENTER NAME',
               ),
               SizedBox(height: 16),
               CustomText(
                 text: 'E-MAIL',
+
                 size: 14,
                 weight: FontWeight.w900,
                 family: 'InterBold',
               ),
               SizedBox(height: 2),
               CustomTextFormField(
-                onChanged: (data) {
-                  email = data;
-                },
+                controller: context
+                    .read<RegisterCubit>()
+                    .emailController,
+                textFieldType: TextFieldTypeEnum.email,
                 hint: 'user@example.com',
               ),
               SizedBox(height: 16),
@@ -89,9 +92,10 @@ class _RegisterScreenBodyState
               ),
               SizedBox(height: 2),
               CustomTextFormField(
-                onChanged: (data) {
-                  password = data;
-                },
+                controller: context
+                    .read<RegisterCubit>()
+                    .passwordController,
+                textFieldType: TextFieldTypeEnum.password,
                 hint: '••••••••',
                 isPassword: true,
               ),
@@ -112,51 +116,13 @@ class _RegisterScreenBodyState
                 ),
                 onTap: () async {
                   if (formKey.currentState!.validate()) {
-                    isLoading = true;
-                    setState(() {});
-                    try {
-                      await RegisterUser().registerUser(
-                        fullName: fullName!,
-                        email: email!,
-                        password: password!,
-                      );
-                      // ignore: use_build_context_synchronously
-                      showSnackBar(context, 'Success.');
-
-                      Navigator.pushNamedAndRemoveUntil(
-                        arguments: email,
-                        // ignore: use_build_context_synchronously
-                        context,
-                        HomeScreen.id,
-                        (route) => false,
-                      );
-                    } on FirebaseAuthException catch (e) {
-                      if (e.code == 'weak-password') {
-                        showSnackBar(
-                          // ignore: use_build_context_synchronously
-                          context,
-                          'Weak Password.',
-                        );
-                      } else if (e.code ==
-                          'email-already-in-use') {
-                        showSnackBar(
-                          // ignore: use_build_context_synchronously
-                          context,
-                          'The account already exists for that email.',
-                        );
-                      }
-                    } catch (e) {
-                      showSnackBar(
-                        // ignore: use_build_context_synchronously
-                        context,
-                        'Sorry, there was an error.',
-                      );
-                    }
-                    isLoading = false;
-                    setState(() {});
+                    context
+                        .read<RegisterCubit>()
+                        .registerUser();
                   }
                 },
               ),
+
               SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,

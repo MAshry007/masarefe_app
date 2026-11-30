@@ -1,26 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:masarefe_app/enums/text_field_type_enum.dart';
 import 'package:masarefe_app/screens/home_screen.dart';
 import 'package:masarefe_app/screens/register_screen.dart';
 import 'package:masarefe_app/widgets/custom_button.dart';
 import 'package:masarefe_app/widgets/custom_text.dart';
 import 'package:masarefe_app/widgets/custom_text_form_field.dart';
 
-class LoginScreenBody extends StatelessWidget {
+class LoginScreenBody extends StatefulWidget {
   const LoginScreenBody({super.key});
 
+  @override
+  State<LoginScreenBody> createState() =>
+      _LoginScreenBodyState();
+}
+
+class _LoginScreenBodyState extends State<LoginScreenBody> {
+  final TextEditingController emailController =
+      TextEditingController();
+  final TextEditingController passwordController =
+      TextEditingController();
   @override
   Widget build(BuildContext context) {
     return ListView(
       physics: BouncingScrollPhysics(),
       children: [
         CustomText(
-          text: 'MOBILE NUMBER',
+          text: 'E-MAIL',
           size: 14,
           weight: FontWeight.w900,
           family: 'InterBold',
         ),
         SizedBox(height: 2),
-        CustomTextFormField(hint: '+1 (000) 000-0000'),
+        CustomTextFormField(
+          textFieldType: TextFieldTypeEnum.email,
+          hint: 'user@example.com',
+          controller: emailController,
+        ),
         SizedBox(height: 16),
         CustomText(
           text: 'PASSWORD',
@@ -30,6 +45,8 @@ class LoginScreenBody extends StatelessWidget {
         ),
         SizedBox(height: 2),
         CustomTextFormField(
+          textFieldType: TextFieldTypeEnum.password,
+          controller: passwordController,
           hint: '••••••••',
           isPassword: true,
         ),
