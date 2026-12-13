@@ -10,6 +10,12 @@ class RegisterCubit extends Cubit<RegisterStates> {
   final fullNameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  bool isChecked = false;
+
+  void checkPolicy(bool checkValue) {
+    isChecked = checkValue;
+    emit(PolicyCheckState());
+  }
 
   Future<void> registerUser() async {
     emit(RegisterLoadingState());
@@ -25,9 +31,6 @@ class RegisterCubit extends Cubit<RegisterStates> {
         await userCredential.user!.updateDisplayName(
           fullNameController.text,
         );
-        fullNameController.clear();
-        emailController.clear();
-        passwordController.clear();
       }
       emit(RegisterSuccessState());
     } on FirebaseException catch (e) {

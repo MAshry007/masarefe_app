@@ -20,18 +20,19 @@ class MasarefeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => RegisterCubit(),
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData.light(),
-        routes: {
-          RegisterScreen.id: (context) => RegisterScreen(),
-          LoginScreen.id: (context) => LoginScreen(),
-          HomeScreen.id: (context) => HomeScreen(),
-        },
-        initialRoute: RegisterScreen.id,
-      ),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.light(),
+      routes: {
+        RegisterScreen.id: (context) => BlocProvider(
+          create: (context) => RegisterCubit(),
+          child: RegisterScreen(),
+        ),
+
+        LoginScreen.id: (context) => LoginScreen(),
+        HomeScreen.id: (context) => HomeScreen(),
+      },
+      initialRoute: RegisterScreen.id,
     );
   }
 }

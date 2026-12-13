@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:masarefe_app/cubits/register_screen_cubit/register_cubit.dart';
 import 'package:masarefe_app/enums/text_field_type_enum.dart';
 import 'package:masarefe_app/screens/login_screen.dart';
+import 'package:masarefe_app/utils/show_snack_bar.dart';
 import 'package:masarefe_app/widgets/custom_button.dart';
 import 'package:masarefe_app/widgets/custom_picture_container.dart';
 import 'package:masarefe_app/widgets/custom_policy_text.dart';
@@ -115,14 +116,23 @@ class _RegisterScreenBodyState
                   size: 28,
                 ),
                 onTap: () async {
-                  if (formKey.currentState!.validate()) {
+                  if (formKey.currentState!.validate() &&
+                      context
+                          .read<RegisterCubit>()
+                          .isChecked) {
                     context
                         .read<RegisterCubit>()
                         .registerUser();
+                  } else if (!context
+                      .read<RegisterCubit>()
+                      .isChecked) {
+                    ShowSnackBar().showSnackBar(
+                      context,
+                      'Please check policy of agreement',
+                    );
                   }
                 },
               ),
-
               SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,

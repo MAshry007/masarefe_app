@@ -11,3 +11,5 @@ class RegisterFailureState extends RegisterStates {
 
   RegisterFailureState({required this.errMessage});
 }
+
+class PolicyCheckState extends RegisterStates {}
