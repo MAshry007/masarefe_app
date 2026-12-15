@@ -15,7 +15,7 @@ class HomeScreenBody extends StatelessWidget {
       children: [
         SizedBox(height: 70),
         Align(
-          alignment: AlignmentGeometry.centerLeft,
+          alignment: AlignmentGeometry.centerRight,
           child: IconButton(
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
@@ -24,10 +24,11 @@ class HomeScreenBody extends StatelessWidget {
                 (route) => false,
               );
             },
-            icon: Icon(
-              Icons.arrow_back,
-              color: Colors.black,
-              size: 28,
+            icon: InkWell(
+              child: CustomText(
+                text: 'LOGOUT',
+                family: 'InterBold',
+              ),
             ),
           ),
         ),

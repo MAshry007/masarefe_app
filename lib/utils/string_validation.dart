@@ -1,7 +1,7 @@
 class StringValidation {
   bool isValidPassword(String password) {
     final passwordRegex = RegExp(
-      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$',
+      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])(?=\S+$).{8,}$',
     );
     return passwordRegex.hasMatch(password);
   }
